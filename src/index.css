@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  font-family: 'Inter', system-ui, sans-serif;
+  scroll-behavior: smooth;
+}
+
+html {
+  background: radial-gradient(circle at top, rgba(56, 189, 248, 0.08), transparent 22%), radial-gradient(circle at 20% 30%, rgba(139, 92, 246, 0.1), transparent 25%), #050815;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #020617;
+  color: #e5e7eb;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 20% 15%, rgba(56, 189, 248, 0.08), transparent 18%), radial-gradient(circle at 70% 10%, rgba(168, 85, 247, 0.06), transparent 16%), radial-gradient(circle at 50% 80%, rgba(14, 165, 233, 0.05), transparent 18%);
+  pointer-events: none;
+}
+
+#root {
+  position: relative;
+}
+
+::selection {
+  background: rgba(56, 189, 248, 0.35);
+  color: #fff;
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.glow-ring {
+  background: rgba(56, 189, 248, 0.14);
+  box-shadow: 0 0 80px rgba(56, 189, 248, 0.12);
+}
+
+.cursor-glow {
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  transform: translate(-50%, -50%);
+  z-index: 50;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
